@@ -1,0 +1,107 @@
+:root {
+  --brand-font: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+  --nav-bg: #12161d;
+  --nav-text: #c3cad4;
+  --amber: #f0a500;
+}
+
+/* Company wordmark (header + footer) */
+.brand { gap: 13px; }
+.brand-icon {
+  width: 56px; height: 56px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+  box-shadow: 0 0 0 2px var(--amber), 0 6px 18px rgb(0 0 0 / 30%);
+  transition: width .25s, height .25s;
+}
+.brand-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-text b {
+  font: 700 27px/0.95 var(--brand-font);
+  letter-spacing: 0.07em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+.brand-text small {
+  margin-top: 5px;
+  font: 500 11.5px/1 var(--brand-font);
+  letter-spacing: 0.34em;
+  color: #b37800;
+  text-transform: uppercase;
+}
+
+/* Dark header bar */
+.site-header {
+  height: 82px;
+  background: var(--nav-bg);
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 6%);
+  backdrop-filter: none;
+}
+.site-header::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--amber) 20%, #ffcc4d 50%, var(--amber) 80%, transparent);
+  opacity: .85;
+}
+.site-header.is-scrolled {
+  height: 70px;
+  background: rgb(18 22 29 / 96%);
+  backdrop-filter: blur(10px);
+  border-color: transparent;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 25%);
+}
+.site-header.is-scrolled .brand-icon { width: 48px; height: 48px; }
+.site-header .brand-text b { color: #fff; }
+.site-header .brand-text small { color: var(--amber); }
+
+.site-header .main-nav { gap: 6px; margin-right: 22px; }
+.site-header .main-nav > a,
+.site-header .nav-products > button {
+  position: relative;
+  height: 100%;
+  display: flex; align-items: center;
+  padding: 0 14px;
+  font: 600 13px/1 Inter, sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--nav-text);
+}
+.site-header .main-nav > a::after,
+.site-header .nav-products > button::after {
+  content: ''; position: absolute; left: 14px; right: 14px; bottom: 22px; height: 2px;
+  background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform .25s;
+}
+.site-header.is-scrolled .main-nav > a::after,
+.site-header.is-scrolled .nav-products > button::after { bottom: 16px; }
+.site-header .main-nav > a:hover,
+.site-header .nav-products:hover > button,
+.site-header .main-nav > a.active { color: #fff; }
+.site-header .main-nav > a:hover::after,
+.site-header .nav-products:hover > button::after,
+.site-header .main-nav > a.active::after { transform: scaleX(1); }
+.site-header .nav-product-menu { top: calc(100% - 4px); left: 0; border-radius: 6px; border-top: 3px solid var(--amber); }
+
+.nav-phone {
+  display: inline-flex; align-items: center; gap: 8px; margin-right: 16px;
+  font: 600 13px/1 Inter, sans-serif; color: #fff; white-space: nowrap;
+}
+.nav-phone svg { color: var(--amber); }
+.nav-phone:hover { color: var(--amber); }
+
+.site-header .nav-estimate {
+  height: 42px; padding: 0 20px; border-radius: 4px;
+  background: var(--amber); color: #12161d;
+  font: 700 12px/1 Inter, sans-serif; letter-spacing: 0.03em;
+}
+.site-header .nav-estimate:hover { background: #ffbb29; color: #12161d; }
+.site-header .mobile-menu-button { color: #fff; }
+
+@media (max-width: 1240px) { .nav-phone { display: none; } }
+@media (max-width: 1080px) { .site-header .main-nav > a, .site-header .nav-products > button { padding: 0 9px; font-size: 12px; } }
+@media (max-width: 700px) {
+  .site-header, .site-header.is-scrolled { height: 67px; }
+  .brand-icon, .site-header.is-scrolled .brand-icon { width: 44px; height: 44px; }
+  .brand-text b { font-size: 22px; }
+  .brand-text small { font-size: 10px; letter-spacing: 0.28em; }
+  .site-header .mobile-nav { background: var(--nav-bg); box-shadow: 0 18px 30px rgb(0 0 0 / 30%); border-top: 1px solid rgb(255 255 255 / 8%); }
+  .site-header .mobile-nav a { color: var(--nav-text); border-bottom-color: rgb(255 255 255 / 9%); font-size: 13px; }
+  .site-header .mobile-nav a:hover, .site-header .mobile-nav a.active { color: var(--amber); }
+}
+.nav-product-menu small { display: inline-flex !important; align-items: center; gap: 5px; white-space: nowrap; }

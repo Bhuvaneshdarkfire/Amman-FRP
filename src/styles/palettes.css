@@ -1,0 +1,32 @@
+/* Site theme: Graphite amber (single fixed theme). */
+:root {
+  --model-color: #d4a017;
+  --teal: #2b3340; --blue: #4a5566; --ink: #12161d; --accent: #f0a500;
+  --palette-hover: #161b23; --palette-label: #4a5566;
+  --palette-surface: #f5f6f8; --palette-tint: #e8eaee;
+  --palette-edge: #d0d4db; --palette-soft: #fafbfc;
+  --palette-grid: rgb(43 51 64 / 5%); --palette-ring: rgb(240 165 0 / 12%);
+  --palette-footer: #e9ebef; --line: #dfe2e7;
+}
+:is(h1, h2, h3) em { color: #c27c00; }
+.hero-cinematic { background: linear-gradient(112deg, var(--palette-soft), var(--palette-surface) 46%, var(--palette-tint)); }
+.hero-grain { background-image: linear-gradient(var(--palette-grid) 1px, transparent 1px), linear-gradient(90deg, var(--palette-grid) 1px, transparent 1px); }
+.hero-render::before { border-color: var(--palette-edge); box-shadow: 0 0 0 28px var(--palette-ring), 0 0 0 29px var(--palette-edge); }
+.hero-render::after { background: none; }
+.hero-stamp,.hero-orbit-note,.mono-label,.text-cta,.model-tag { color: var(--palette-label); }
+.mono-label i,.measure-line { background: var(--accent); }
+.model-tag i { background: var(--accent); }
+body { color: var(--ink); }
+.button-teal:hover { background: var(--palette-hover); }
+.applications-showcase,.gallery-editorial,.map-fallback,.product-model-section,.application-tabs button.active { background: var(--palette-surface); }
+.estimation-band,.admin-welcome,.area-readout { background: linear-gradient(110deg, var(--palette-surface), var(--palette-tint)); }
+.story-experience { background: linear-gradient(180deg, white, var(--palette-soft) 30%, white 80%); }
+.application-scene { background: radial-gradient(ellipse, var(--palette-surface), white 70%); }
+.site-footer { background: var(--palette-soft); }
+.footer-signature>div>b { color: var(--palette-footer); }
+.detail-tags span,.detail-tags a,.admin-dashboard>aside>button.active { background: var(--palette-surface); color: var(--teal); }
+.detail-backdrop>div { background: linear-gradient(90deg, var(--palette-soft), var(--palette-surface) 30%, rgb(255 255 255 / 55%)); }
+:focus-visible { outline-color: var(--teal); }
+@media(max-width:700px) {
+      .story-sticky { background: var(--palette-soft); }
+}

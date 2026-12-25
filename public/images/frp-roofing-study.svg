@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+ <title id="title">Illustrative corrugated FRP roofing profile</title><desc id="desc">A light teal corrugated composite roofing panel shown at an architectural angle.</desc>
+ <defs><linearGradient id="sheet" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f7ffff"/><stop offset=".5" stop-color="#b8dfe2"/><stop offset="1" stop-color="#83b9be"/></linearGradient><linearGradient id="edge" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d8eef0"/><stop offset="1" stop-color="#659da4"/></linearGradient><filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.6"><feGaussianBlur stdDeviation="16"/></filter></defs>
+ <ellipse cx="470" cy="438" rx="310" ry="40" fill="#689aa0" opacity=".16" filter="url(#shadow)"/>
+ <path d="M166 194 556 111l197 102-396 115z" fill="url(#sheet)" stroke="#79afb4" stroke-width="2"/>
+ <path d="M357 328v32l396-113v-34z" fill="url(#edge)" stroke="#76a7ad" stroke-width="2"/>
+ <path d="m166 194 191 134v32L166 227z" fill="#91c3c7" stroke="#76a7ad" stroke-width="2"/>
+ <g fill="none" stroke="#7cb5ba" stroke-width="10" opacity=".83"><path d="m193 189 190 126 32-8-190-127z"/><path d="m251 177 189 125 32-8-189-126z"/><path d="m309 165 189 125 32-8-189-126z"/><path d="m367 153 189 125 32-8-189-126z"/><path d="m425 141 189 125 32-8-189-126z"/><path d="m483 129 189 125 32-8-189-126z"/></g>
+ <path d="m90 392 140-39" fill="none" stroke="#087d88" stroke-width="2"/><circle cx="230" cy="353" r="4" fill="#087d88"/><text x="74" y="416" fill="#476c74" font-family="monospace" font-size="13" letter-spacing="2">CORRUGATED PROFILE</text>
+</svg>

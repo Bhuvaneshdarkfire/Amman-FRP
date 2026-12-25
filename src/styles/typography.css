@@ -1,0 +1,38 @@
+/* Bold industrial type: Oswald for headings and labels, Inter for reading text. */
+:root {
+  --font-display: 'Oswald', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --font-body: 'Inter', system-ui, Arial, sans-serif;
+}
+body { font-family: var(--font-body); }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+.hero-text h1, .page-shell h1, .estimate-heading h1 {
+  font-weight: 700;
+  line-height: 1.02;
+  text-transform: uppercase;
+  font-size: clamp(46px, 6vw, 84px);
+}
+h1 em, h2 em, h3 em { font-style: normal; }
+
+/* Small mono labels keep their technical look but get easier to read. */
+.mono-label { letter-spacing: 0.16em; }
+
+/* Reading text: slightly larger and more comfortable everywhere. */
+.hero-text > p, .page-lead { font-size: 15px; line-height: 1.75; }
+p { line-height: 1.7; }
+.button { font-family: var(--font-body); font-size: 12.5px; letter-spacing: 0.02em; }
+
+/* Desktop hero: uppercase Oswald needs a slightly smaller size to stay at 3–4 lines. */
+.hero-text h1 { font-size: clamp(46px, 5vw, 72px); }
+
+/* Comfortable reading sizes on product, application and info pages. */
+.detail-content p, .page-shell p { font-size: 14.5px; line-height: 1.75; }
+.detail-content h2 + p { margin-top: 18px; }
+.detail-feature { font-size: 14px; padding-top: 16px; padding-bottom: 16px; }
+.detail-feature > span { font-size: 11px; }
+.detail-tags span, .detail-tags a { font-size: 12.5px; padding: 8px 12px; }
+.detail-content h3 { font-size: 20px; }

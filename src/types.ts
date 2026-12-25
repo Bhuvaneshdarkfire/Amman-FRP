@@ -1,0 +1,2 @@
+export type Product = { id?: string; category_id?: string; name: string; slug: string; short_description: string; description: string; features: string[]; applications: string[]; specifications: Record<string, string>; is_featured?: boolean; image: string; category: string }
+export type Enquiry = { name: string; phone: string; email?: string; product_category: string; quantity: string; approximate_area?: string; project_location: string; message: string; consent: boolean }
