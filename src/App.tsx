@@ -19,6 +19,8 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
+  Award,
+  MapPin,
   Check,
   ChevronDown,
   ChevronRight,
@@ -81,6 +83,16 @@ gsap.registerPlugin(ScrollTrigger)
 const phone = '+91 93459 88469'
 const whatsapp = 'https://wa.me/919345988469'
 const directions = 'https://maps.app.goo.gl/AFGArUhq2oigvKQm8'
+const foundedYear = 2000
+const yearsInBusiness = new Date().getFullYear() - foundedYear
+const addressLines = [
+  '9/103, Dharmapuri Main Road,',
+  'Near IOC Petrol Pump, Kamalapuram,',
+  'Omalur, Salem District – 636309,',
+  'Tamil Nadu, India',
+]
+const addressText = addressLines.join(' ')
+const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent('9/103 Dharmapuri Main Road, Near IOC Petrol Pump, Kamalapuram, Omalur, Salem, Tamil Nadu 636309')}&output=embed`
 const img = (id: string, width = 1300) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`
 type ProductDoc = Product & {
@@ -444,6 +456,10 @@ function Home() {
               </Link>
             </div>
             <div className="hero-details">
+              <span>
+                <Award />
+                Since {foundedYear} · {yearsInBusiness}+ years
+              </span>
               <span>
                 <ShieldCheck />
                 Thoughtful product guidance
@@ -1136,7 +1152,7 @@ function About() {
   return (
     <div className="page-shell wide">
       <span className="mono-label">
-        <i /> ABOUT / AMMAN FRP ROOFING
+        <i /> ABOUT / SINCE {foundedYear}
       </span>
       <h1>
         Building better spaces
@@ -1155,7 +1171,9 @@ function About() {
             <em>Customer-focused service.</em>
           </h2>
           <p>
-            Amman FRP Roofings focuses on providing practical FRP roofing sheets,
+            Since {foundedYear}, Amman FRP Roofings has been manufacturing FRP
+            products from our unit in Kamalapuram, Omalur (Salem District).
+            With {yearsInBusiness}+ years of experience, we focus on practical FRP roofing sheets,
             doors and lining solutions for residential, commercial and
             industrial requirements. Our approach emphasizes suitable product
             solutions, functional design and customer-focused service.
@@ -1168,6 +1186,10 @@ function About() {
             <div>
               <small>02 / OUR MISSION</small>
               <p>Clear product conversations and responsive support.</p>
+            </div>
+            <div>
+              <small>03 / EXPERIENCE</small>
+              <p>Trusted FRP manufacturing since {foundedYear}.</p>
             </div>
           </div>
           <Link className="text-cta" to="/contact">
@@ -1409,18 +1431,32 @@ function Contact() {
           <ArrowRight />
         </a>
       </div>
-      <div className="map-fallback">
-        <span className="mono-label">
-          <i /> LOCATION / DIRECTIONS
-        </span>
-        <h2>Find us on Google Maps.</h2>
-        <p>
-          The supplied map link is available. We could not independently verify
-          a street address to embed.
-        </p>
-        <a href={directions} target="_blank" rel="noreferrer">
-          Open directions <MoveUpRight />
-        </a>
+      <div className="map-fallback location-block">
+        <div>
+          <span className="mono-label">
+            <i /> LOCATION / FACTORY
+          </span>
+          <h2>Visit our unit.</h2>
+          <address>
+            <MapPin />
+            <span>
+              <b>Amman FRP Roofings</b>
+              {addressLines.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </span>
+          </address>
+          <p>Serving customers since {foundedYear}.</p>
+          <a href={directions} target="_blank" rel="noreferrer">
+            Open directions <MoveUpRight />
+          </a>
+        </div>
+        <iframe
+          title="Map showing Amman FRP Roofings, Kamalapuram, Omalur"
+          src={mapEmbed}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
       </div>
       <Link className="button button-teal" to="/estimation">
         Get an estimation on WhatsApp <ArrowRight />
@@ -1495,6 +1531,10 @@ function Footer() {
           <a href="tel:+919345988469" className="footer-contact">
             <Phone /> {phone}
           </a>
+          <address className="footer-address">
+            <MapPin />
+            <span>{addressText}</span>
+          </address>
         </div>
         <div>
           <small>EXPLORE</small>
@@ -1526,9 +1566,9 @@ function Footer() {
       </div>
       <div className="footer-signature">
         <div className="wide">
-          <b>AMMAN FRP ROOFING</b>
+          <b>AMMAN FRP ROOFINGS</b>
           <div>
-            <span>© {new Date().getFullYear()} Amman FRP Roofings</span>
+            <span>© {new Date().getFullYear()} Amman FRP Roofings · Since {foundedYear}</span>
             <a
               href="https://dpbtechnologies.tech"
               target="_blank"
@@ -2220,12 +2260,12 @@ function App() {
     window.scrollTo(0, 0)
     const brand = 'Amman FRP Roofings'
     const pages: Record<string, [string, string]> = {
-      '/': [`${brand} | FRP Roofing Sheets, Doors, Linings & Tanks Manufacturer`, `${brand} manufactures FRP roofing sheets, translucent sheets, FRP doors, FRP linings and FRP tanks for homes, factories and warehouses. Call +91 93459 88469 for a free estimate.`],
-      '/about': [`About Us | ${brand} – FRP Manufacturing`, `Learn about ${brand}, an FRP manufacturer focused on quality, strength and durability in roofing sheets, doors, linings and tanks.`],
+      '/': [`${brand} | FRP Roofing Sheets, Doors, Linings & Tanks Manufacturer`, `Since 2000, ${brand} (Omalur, Salem) manufactures FRP roofing sheets, translucent sheets, FRP doors, FRP linings and FRP tanks. Call +91 93459 88469 for a free estimate.`],
+      '/about': [`About Us | ${brand} – FRP Manufacturing`, `${brand} has manufactured FRP roofing sheets, doors, linings and tanks in Kamalapuram, Omalur, Salem since 2000. Quality, strength and durability.`],
       '/products': [`FRP Products – Roofing Sheets, Doors & Linings | ${brand}`, `Browse FRP roofing sheets, FRP doors and FRP lining solutions from ${brand}. Compare features and applications and request a quote.`],
       '/applications': [`FRP Applications – Industrial, Commercial & Residential | ${brand}`, `See where FRP roofing sheets, doors and linings from ${brand} are used: warehouses, industrial sheds, parking, homes, bathrooms and storage tanks.`],
       '/gallery': [`FRP Product Gallery – Tanks, Sheets & Roofing | ${brand}`, `Photos of FRP tanks, corrugated FRP roofing sheets and profiled FRP sheets made in the ${brand} workshop.`],
-      '/contact': [`Contact ${brand} – Call +91 93459 88469`, `Contact ${brand} for FRP roofing sheets, doors, linings and tanks. Call or WhatsApp +91 93459 88469 for product details and pricing.`],
+      '/contact': [`Contact ${brand} – Call +91 93459 88469`, `Visit ${brand} at 9/103 Dharmapuri Main Road, near IOC Petrol Pump, Kamalapuram, Omalur, Salem – 636309, or call/WhatsApp +91 93459 88469.`],
       '/estimation': [`Free FRP Roofing Estimate | ${brand}`, `Get a free estimate for FRP roofing sheets, doors or linings. Share your project size and location and ${brand} will get back to you.`],
       '/privacy-policy': [`Privacy Policy | ${brand}`, `How ${brand} handles information submitted through this website.`],
     }
